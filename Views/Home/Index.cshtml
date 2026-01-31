@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ | Quản lý tồn kho";
+}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold mb-2">Hệ thống quản lý tồn kho</h1>
+        <p class="text-muted fs-5">
+            Demo thực thi <strong>Stored Procedure</strong> & <strong>Function</strong> trong SQL Server
+        </p>
+    </div>
+
+    <!-- Thông tin môn học và nhóm -->
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h5 class="text-primary mb-3"><i class="bi bi-book-fill me-2"></i>Thông tin môn học</h5>
+                    <p class="mb-2"><strong>Môn:</strong> Quản lý thông tin</p>
+                    <p class="mb-2"><strong>Giảng viên:</strong> ThS. Nguyễn Thành Luân</p>
+                    <p class="mb-0"><strong>Nhóm:</strong> 11</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-people-fill me-2"></i>Danh sách sinh viên</h5>
+                    <div class="row">
+                        <div class="col-md-6 small">
+                            <p class="mb-1">• Huỳnh Trần Đức Lập - 25410241</p>
+                            <p class="mb-1">• Hồ Thị Phương Nga - 25410260</p>
+                            <p class="mb-1">• Nguyễn Hữu Huy - 25410227</p>
+                            <p class="mb-1">• Tống Thị Mỹ Hương - 25410226</p>
+                            <p class="mb-1">• Nguyễn Trọng Nghĩa - 25410263</p>
+                        </div>
+                        <div class="col-md-6 small">
+                            <p class="mb-1">• Nguyễn Minh Đăng - 25410182</p>
+                            <p class="mb-1">• Nguyễn Hữu Đạt - 25410184</p>
+                            <p class="mb-1">• Lê Trung Thảo - 25410310</p>
+                            <p class="mb-1">• Nguyễn Đức Nghĩa - 25410262</p>
+                            <p class="mb-1">• Nguyễn Hồng Huân - 25410222</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Actions -->
+    <div class="row g-4 mb-5">
+        <!-- Stored Procedure -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm hover-card border-0">
+                <div class="card-body p-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-gear-fill fs-1 text-primary me-3"></i>
+                        <h4 class="mb-0 fw-semibold">Stored Procedures</h4>
+                    </div>
+
+                    <p class="text-muted mb-4">
+                        Thực hiện các nghiệp vụ chính ảnh hưởng trực tiếp đến dữ liệu kho.
+                    </p>
+
+                    <ul class="list-unstyled small text-muted mb-4">
+                        <li>• Tạo / hủy đơn bán</li>
+                        <li>• Tạo đơn mua hàng</li>
+                        <li>• Điều chỉnh số lượng tồn</li>
+                        <li>• Chuyển hàng giữa các kho</li>
+                    </ul>
+
+                    <a asp-controller="StoredProcedure"
+                       asp-action="Index"
+                       class="btn btn-primary w-100">
+                        Truy cập chức năng
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Functions -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm hover-card border-0">
+                <div class="card-body p-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-calculator-fill fs-1 text-success me-3"></i>
+                        <h4 class="mb-0 fw-semibold">Functions</h4>
+                    </div>
+
+                    <p class="text-muted mb-4">
+                        Truy vấn và tính toán dữ liệu phục vụ thống kê – báo cáo.
+                    </p>
+
+                    <ul class="list-unstyled small text-muted mb-4">
+                        <li>• Tổng tiền đơn bán / đơn mua</li>
+                        <li>• Kiểm tra tồn kho theo sản phẩm</li>
+                        <li>• Doanh thu theo ngày</li>
+                    </ul>
+
+                    <a asp-controller="Function"
+                       asp-action="Index"
+                       class="btn btn-success w-100">
+                        Truy cập chức năng
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<style>
+    .hover-card {
+        transition: all .25s ease;
+    }
+
+    .hover-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
+    }
+</style>

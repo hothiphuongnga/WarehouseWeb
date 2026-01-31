@@ -1,0 +1,299 @@
+@{
+    ViewData["Title"] = "Stored Procedures | Quản lý tồn kho";
+}
+
+<div class="container mt-4">
+
+    <!-- Page title -->
+    <div class="mb-4">
+        <h2 class="fw-semibold mb-1">Thực thi Stored Procedures</h2>
+        <p class="text-muted">
+            Thực hiện các nghiệp vụ trực tiếp ảnh hưởng đến dữ liệu tồn kho
+        </p>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert @((bool)TempData["Success"]! ? "alert-success" : "alert-danger") alert-dismissible fade show">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["SqlCommand"] != null)
+    {
+        <div class="card mb-4 border-0 shadow-sm bg-light">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-terminal-fill me-2"></i>Câu lệnh SQL đã thực thi</span>
+                <button class="btn btn-sm btn-outline-light" onclick="copySqlCommand()">
+                    <i class="bi bi-clipboard"></i> Copy
+                </button>
+            </div>
+            <div class="card-body">
+                <pre id="sqlCommand" class="mb-0 p-3 bg-white border rounded" style="font-family: 'Courier New', monospace;"><code>@TempData["SqlCommand"]</code></pre>
+            </div>
+        </div>
+        
+        <script>
+            function copySqlCommand() {
+                const sqlText = document.getElementById('sqlCommand').innerText;
+                navigator.clipboard.writeText(sqlText).then(() => {
+                    alert('✓ Đã copy câu lệnh SQL!');
+                });
+            }
+        </script>
+    }
+
+    <!-- sp_BanHang -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white fw-semibold">
+            sp_BanHang – Tạo đơn bán hàng
+        </div>
+        <div class="card-body">
+            <form asp-action="BanHang" method="post" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Mã đơn hàng</label>
+                    <input type="text" name="MADH" class="form-control" placeholder="S00011" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Khách hàng</label>
+                    <select name="MAKH" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var kh in ViewBag.KhachHang)
+                        {
+                            <option value="@kh.MAKH">@kh.MAKH - @kh.TENKH</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Kho xuất</label>
+                    <select name="MAKHO" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var kho in ViewBag.KhoHang)
+                        {
+                            <option value="@kho.MAKHO">@kho.MAKHO - @kho.TENKHO</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Sản phẩm</label>
+                    <select name="MASP" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var sp in ViewBag.SanPham)
+                        {
+                            <option value="@sp.MASP">@sp.MASP - @sp.TENSP</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Số lượng</label>
+                    <input type="number" name="SOLUONG" class="form-control" min="1" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Giá bán (VNĐ)</label>
+                    <input type="number" name="GIABAN" class="form-control" min="0" step="0.01" required />
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary">
+                        Thực thi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- sp_HuyDonBan -->
+    <div class="card mb-4">
+        <div class="card-header bg-danger text-white fw-semibold">
+            sp_HuyDonBan – Hủy đơn bán
+        </div>
+        <div class="card-body">
+            <form asp-action="HuyDonBan" method="post" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Mã đơn hàng</label>
+                    <input type="text" name="MADH" class="form-control" required />
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-danger">
+                        Thực thi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- sp_TaoDonMua -->
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white fw-semibold">
+            sp_TaoDonMua – Tạo đơn mua hàng
+        </div>
+        <div class="card-body">
+            <form asp-action="TaoDonMua" method="post" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Mã đơn mua</label>
+                    <input type="text" name="MADM" class="form-control" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Nhà cung cấp</label>
+                    <select name="MANCC" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var ncc in ViewBag.NhaCungCap)
+                        {
+                            <option value="@ncc.MANCC">@ncc.MANCC - @ncc.TENNCC</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Kho nhập</label>
+                    <select name="MAKHO" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var kho in ViewBag.KhoHang)
+                        {
+                            <option value="@kho.MAKHO">@kho.MAKHO - @kho.TENKHO</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Sản phẩm</label>
+                    <select name="MASP" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var sp in ViewBag.SanPham)
+                        {
+                            <option value="@sp.MASP">@sp.MASP - @sp.TENSP</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Số lượng</label>
+                    <input type="number" name="SOLUONG" class="form-control" min="1" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Giá mua (VNĐ)</label>
+                    <input type="number" name="GIAMUA" class="form-control" min="0" step="0.01" required />
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-success">
+                        Thực thi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- sp_DieuChinhKho -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning fw-semibold">
+            sp_DieuChinhKho – Điều chỉnh tồn kho
+        </div>
+        <div class="card-body">
+            <form asp-action="DieuChinhKho" method="post" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Kho</label>
+                    <select name="MAKHO" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var kho in ViewBag.KhoHang)
+                        {
+                            <option value="@kho.MAKHO">@kho.MAKHO - @kho.TENKHO</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Sản phẩm</label>
+                    <select name="MASP" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var sp in ViewBag.SanPham)
+                        {
+                            <option value="@sp.MASP">@sp.MASP - @sp.TENSP</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Số lượng điều chỉnh</label>
+                    <input type="number" name="SOLUONG" class="form-control" required />
+                    <small class="text-muted">Số dương: tăng | Số âm: giảm</small>
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-warning">
+                        Thực thi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- sp_ChuyenKho -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white fw-semibold">
+            sp_ChuyenKho – Chuyển kho
+        </div>
+        <div class="card-body">
+            <form asp-action="ChuyenKho" method="post" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Kho đi</label>
+                    <select name="KHO_DI" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var kho in ViewBag.KhoHang)
+                        {
+                            <option value="@kho.MAKHO">@kho.MAKHO - @kho.TENKHO</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Kho đến</label>
+                    <select name="KHO_DEN" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var kho in ViewBag.KhoHang)
+                        {
+                            <option value="@kho.MAKHO">@kho.MAKHO - @kho.TENKHO</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Sản phẩm</label>
+                    <select name="MASP" class="form-select" required>
+                        <option value="">-- Chọn --</option>
+                        @foreach (var sp in ViewBag.SanPham)
+                        {
+                            <option value="@sp.MASP">@sp.MASP - @sp.TENSP</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Số lượng</label>
+                    <input type="number" name="SOLUONG" class="form-control" min="1" required />
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-info">
+                        Thực thi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="text-end mb-4">
+        <a asp-controller="Function" asp-action="Index" class="btn btn-outline-primary">
+            Chuyển sang Functions →
+        </a>
+    </div>
+</div>

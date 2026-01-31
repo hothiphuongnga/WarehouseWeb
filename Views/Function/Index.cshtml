@@ -1,0 +1,173 @@
+@{
+    ViewData["Title"] = "Functions | Quản lý tồn kho";
+}
+
+<div class="container mt-4">
+
+    <!-- Page title -->
+    <div class="mb-4">
+        <h2 class="fw-semibold mb-1">Thực thi Functions</h2>
+        <p class="text-muted">
+            Truy vấn và tính toán dữ liệu phục vụ thống kê, báo cáo
+        </p>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert @((bool)TempData["Success"]! ? "alert-success" : "alert-danger") alert-dismissible fade show">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["SqlCommand"] != null)
+    {
+        <div class="card mb-4 border-0 shadow-sm bg-light">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-terminal-fill me-2"></i>Câu lệnh SQL đã thực thi</span>
+                <button class="btn btn-sm btn-outline-light" onclick="copySqlCommand()">
+                    <i class="bi bi-clipboard"></i> Copy
+                </button>
+            </div>
+            <div class="card-body">
+                <pre id="sqlCommand" class="mb-0 p-3 bg-white border rounded" style="font-family: 'Courier New', monospace;"><code>@TempData["SqlCommand"]</code></pre>
+            </div>
+        </div>
+        
+        <script>
+            function copySqlCommand() {
+                const sqlText = document.getElementById('sqlCommand').innerText;
+                navigator.clipboard.writeText(sqlText).then(() => {
+                    alert('✓ Đã copy câu lệnh SQL!');
+                });
+            }
+        </script>
+    }
+
+    <!-- fn_TongTienDonBan -->
+    <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-header bg-primary text-white fw-semibold">
+            fn_TongTienDonBan – Tổng tiền đơn bán
+        </div>
+        <div class="card-body">
+            <form asp-action="TongTienDonBan" method="post" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Mã đơn hàng</label>
+                    <select name="MADH" class="form-select" required>
+                        <option value="">-- Chọn đơn hàng --</option>
+                        @foreach (var dh in ViewBag.DonHang)
+                        {
+                            <option value="@dh.MADH">@dh.MADH</option>
+                        }
+                    </select>
+                    <small class="text-muted">Chọn mã đơn hàng cần tính tổng tiền</small>
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary">
+                        Thực thi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- fn_TongTienDonMua -->
+    <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-header bg-success text-white fw-semibold">
+            fn_TongTienDonMua – Tổng tiền đơn mua
+        </div>
+        <div class="card-body">
+            <form asp-action="TongTienDonMua" method="post" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Mã đơn mua</label>
+                    <select name="MADM" class="form-select" required>
+                        <option value="">-- Chọn đơn mua --</option>
+                        @foreach (var dm in ViewBag.DonMua)
+                        {
+                            <option value="@dm.MADM">@dm.MADM</option>
+                        }
+                    </select>
+                    <small class="text-muted">Chọn mã đơn mua cần tính tổng tiền</small>
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-success">
+                        Thực thi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- fn_KiemTraTonKho -->
+    <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-header bg-warning text-dark fw-semibold">
+            fn_KiemTraTonKho – Kiểm tra tồn kho
+        </div>
+        <div class="card-body">
+            <form asp-action="KiemTraTonKho" method="post" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Mã kho</label>
+                    <select name="MAKHO" class="form-select" required>
+                        <option value="">-- Chọn kho --</option>
+                        @foreach (var kho in ViewBag.Kho)
+                        {
+                            <option value="@kho.MAKHO">@kho.MAKHO - @kho.TENKHO</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Mã sản phẩm</label>
+                    <select name="MASP" class="form-select" required>
+                        <option value="">-- Chọn sản phẩm --</option>
+                        @foreach (var sp in ViewBag.SanPham)
+                        {
+                            <option value="@sp.MASP">@sp.MASP - @sp.TENSP</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-warning">
+                        Thực thi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- fn_DoanhThuNgay -->
+    <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-header bg-info text-white fw-semibold">
+            fn_DoanhThuNgay – Doanh thu theo ngày
+        </div>
+        <div class="card-body">
+            <form asp-action="DoanhThuNgay" method="post" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Ngày</label>
+                    <input type="date"
+                           name="Ngay"
+                           class="form-control"
+                           value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           required />
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-info">
+                        Thực thi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="text-end mb-4">
+        <a asp-controller="StoredProcedure" asp-action="Index"
+           class="btn btn-outline-primary">
+            ← Quay lại Stored Procedures
+        </a>
+    </div>
+</div>

@@ -1,0 +1,201 @@
+@{
+    ViewData["Title"] = "Dashboard & Thống kê";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold mb-2">
+            <i class="bi bi-graph-up-arrow me-2"></i>Dashboard & Thống kê
+        </h1>
+        <p class="text-muted fs-5">
+            Hình ảnh phân tích và trực quan hóa dữ liệu từ Tableau
+        </p>
+    </div>
+
+    <!-- D1: Theo dõi tồn kho -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-box-seam me-2"></i>1: Theo dõi tồn kho
+            </h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="text-center">
+                <img src="~/images/D1Theo-doi-ton-kho.png" 
+                     class="img-fluid rounded shadow-sm preview-image" 
+                     alt="1: Theo dõi tồn kho"
+                     style="max-height: 600px; object-fit: contain; cursor: pointer;"
+                     data-bs-toggle="modal" 
+                     data-bs-target="#imageModal"
+                     onclick="showImagePreview(this)">
+                <p class="text-muted mt-3 mb-0">
+                    <small><i class="bi bi-zoom-in me-1"></i>Click vào hình để xem phóng to</small>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- D2: Báo cáo hoạt động kho hàng -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-arrow-left-right me-2"></i>2: Báo cáo hoạt động kho hàng
+            </h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="text-center">
+                <img src="~/images/D2Tong-quan.png" 
+                     class="img-fluid rounded shadow-sm preview-image" 
+                     alt="2: Tổng quan"
+                     style="max-height: 600px; object-fit: contain; cursor: pointer;"
+                     data-bs-toggle="modal" 
+                     data-bs-target="#imageModal"
+                     onclick="showImagePreview(this)">
+                <p class="text-muted mt-3 mb-0">
+                    <small><i class="bi bi-zoom-in me-1"></i>Click vào hình để xem phóng to</small>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- D3: Doanh thu theo thành phố -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-currency-dollar me-2"></i>3: Doanh thu theo thành phố
+            </h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="text-center">
+                <img src="~/images/D3Doanh-thu-theo-thanh-pho.png" 
+                     class="img-fluid rounded shadow-sm preview-image" 
+                     alt="3: Doanh thu theo thành phố"
+                     style="max-height: 600px; object-fit: contain; cursor: pointer;"
+                     data-bs-toggle="modal" 
+                     data-bs-target="#imageModal"
+                     onclick="showImagePreview(this)">
+                <p class="text-muted mt-3 mb-0">
+                    <small><i class="bi bi-zoom-in me-1"></i>Click vào hình để xem phóng to</small>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- D4: Phân tích sản phẩm -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">
+                <i class="bi bi-bar-chart me-2"></i>4: Doanh thu & Phân tích sản phẩm
+            </h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="text-center">
+                <img src="~/images/D4Doanh-thu.png" 
+                     class="img-fluid rounded shadow-sm preview-image" 
+                     alt="4: Doanh thu & Phân tích sản phẩm"
+                     style="max-height: 600px; object-fit: contain; cursor: pointer;"
+                     data-bs-toggle="modal" 
+                     data-bs-target="#imageModal"
+                     onclick="showImagePreview(this)">
+                <p class="text-muted mt-3 mb-0">
+                    <small><i class="bi bi-zoom-in me-1"></i>Click vào hình để xem phóng to</small>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- D5: Doanh thu khách hàng và nhà cung cấp -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-pie-chart me-2"></i>5: Doanh thu khách hàng và nhà cung cấp
+            </h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="text-center">
+                <img src="~/images/D5Doanh-thu-KH.png" 
+                     class="img-fluid rounded shadow-sm preview-image" 
+                     alt="5: Doanh thu khách hàng và nhà cung cấp"
+                     style="max-height: 600px; object-fit: contain; cursor: pointer;"
+                     data-bs-toggle="modal" 
+                     data-bs-target="#imageModal"
+                     onclick="showImagePreview(this)">
+                <p class="text-muted mt-3 mb-0">
+                    <small><i class="bi bi-zoom-in me-1"></i>Click vào hình để xem phóng to</small>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<!-- Modal hiển thị hình ảnh phóng to -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-header border-0">
+                <h5 class="modal-title text-white" id="imageModalLabel">Xem hình ảnh</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-0">
+                <img id="modalImage" src="" alt="Preview" class="img-fluid rounded" style="max-height: 85vh; width: auto;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-header h4 {
+        font-size: 1.25rem;
+    }
+
+    .card {
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    img.preview-image {
+        border: 1px solid #dee2e6;
+        transition: all 0.3s ease;
+    }
+
+    img.preview-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        border-color: #007bff;
+    }
+
+    /* Modal styling */
+    #imageModal .modal-dialog {
+        max-width: 95vw;
+    }
+
+    #imageModal .modal-content {
+        background-color: rgba(0, 0, 0, 0.95) !important;
+    }
+
+    #imageModal .modal-body {
+        padding: 20px;
+    }
+
+    #imageModal img {
+        box-shadow: 0 0 30px rgba(255,255,255,0.1);
+    }
+</style>
+
+<script>
+    function showImagePreview(img) {
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('imageModalLabel');
+        
+        modalImage.src = img.src;
+        modalImage.alt = img.alt;
+        modalTitle.textContent = img.alt;
+    }
+</script>
